@@ -1,12 +1,15 @@
 package com.ecommerce.notification.service;
 
-import com.ecommerce.notification.entity.Notification;
+import com.ecommerce.notification.dto.response.NotificationResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
 public interface NotificationService {
 
-    List<Notification> getAllNotifications();
+    Page<NotificationResponse> getAllNotifications(Pageable pageable);
 
-    List<Notification> getNotificationsByCustomerId(Long customerId);
+    Page<NotificationResponse> getNotificationsByCustomerId(Long customerId, Pageable pageable);
+
 }

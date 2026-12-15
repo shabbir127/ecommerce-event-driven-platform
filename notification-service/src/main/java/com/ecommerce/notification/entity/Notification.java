@@ -20,6 +20,7 @@ public class Notification {
 
     private Long orderId;
 
+    @Column(unique = true)
     private Long customerId;
 
     private BigDecimal totalAmount;

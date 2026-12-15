@@ -25,6 +25,12 @@ public class OrderEventConsumer {
     public void consumeOrderCreatedEvent(OrderCreatedEvent event) {
 
         log.info("Received OrderCreatedEvent: {}", event);
+        //check whether notification already exits
+        if (notificationRepository.existsByOrderId(event.getOrderId())) {
+            log.info("Notification already exists for Order ID: {}. Skipping duplicate.",
+                    event.getOrderId());
+            return;
+        }
         Notification notification=Notification.builder()
                 .orderId(event.getOrderId())
                 .customerId(event.getCustomerId())
